@@ -125,22 +125,93 @@
     </form>
 
     <!-- Post Notice Section -->
-    <h2>Post New Notice</h2>
-    <form id="noticeForm">
-      <input type="text" id="title" placeholder="Notice Title" required>
-      <textarea id="message" placeholder="Notice message..." rows="4" required></textarea>
-      <button type="submit">Post Notice</button>
-    </form>
+    <div id="noticeSection"></div>
+      <h2>Post New Notice</h2>
+      <form id="noticeForm">
+        <input type="text" id="title" placeholder="Notice Title" required>
+        <textarea id="message" placeholder="Notice message..." rows="4" required></textarea>
+        <button type="submit">Post Notice</button>
+      </form>
+    </div>
+
 
     <!-- Admin management navigation -->
     <div class="admin-links">
-      <button onclick="window.location.href='noticeAdmin.html'">Manage All Notices</button>
+      <button id="noticeManageBtn" onclick="window.location.href='noticeAdmin.html'">Manage All Notices</button>
       <button onclick="window.location.href='galleryAdmin.html'">Manage All Images</button>
+      <button onclick="logout()">Logout</button>
     </div>
   </div>
   
   <script>
     const backendURL = 'https://school-backend-1-xywk.onrender.com'; // Change to your deployed URL later
+
+    async function authenticateUser() {
+
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  try {
+
+    const response = await fetch(`${backendURL}/api/auth/me`, {
+
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+
+    });
+
+    if (!response.ok) {
+      localStorage.clear();
+      window.location.href = "login.html";
+      return;
+    }
+
+    const data = await response.json();
+
+    if (!data.success) {
+      localStorage.clear();
+      window.location.href = "login.html";
+      return;
+    }
+
+    const user = data.user;
+
+    document.querySelector("h1").textContent =
+      `Welcome, ${user.name || user.username}!`;
+
+    if (user.role === "teacher") {
+
+      document.getElementById("noticeSection").style.display = "none";
+
+      document.getElementById("noticeManageBtn").style.display = "none";
+
+    }
+
+  } catch (err) {
+
+    localStorage.clear();
+
+    window.location.href = "login.html";
+
+  }
+
+}
+
+    authenticateUser();
+
+    function logout() {
+
+        localStorage.clear();
+
+        window.location.href = "login.html";
+
+    }
+
 
     // Submit handler for image upload
     document.getElementById("uploadForm").addEventListener("submit", async function (e) {

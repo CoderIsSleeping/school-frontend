@@ -101,6 +101,8 @@
   <script>
     const backendURL = 'https://school-backend-1-xywk.onrender.com';  // change to Netlify URL later
 
+    
+
     document.getElementById('loginForm').addEventListener('submit', async (event) => {
       event.preventDefault();
 
@@ -120,12 +122,11 @@
 
         if (data.success) {
           // Store token in localStorage
-          localStorage.setItem('token', data.token);
-          localStorage.setItem('username', data.username);
-          alert('Login successful!');
-          window.location.href = 'admin.html'; // redirect to admin page
+          localStorage.setItem("token", data.token);
+          localStorage.setItem("user", JSON.stringify(data.user));
+          window.location.href = "admin.html";
         } else {
-          errorMsg.textContent = "Invalid credentials. Try again.";
+          errorMsg.textContent = data.message;
         }
       } catch (error) {
         console.error('Error:', error);
