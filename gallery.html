@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery - A Little Flower Academy</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #gallery-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 15px;
+    }
+
+    #gallery-container img {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    #gallery-container img:hover {
+      transform: scale(1.05);
+    }
+
+    .gallery-heading {
+      text-align: center;
+      padding: 30px 10px 10px;
+      font-weight: bold;
+      font-size: 2rem;
+      color: #333;
+    }
+
+    /* Lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #000;
+    }
+
+    .lightbox:target {
+      display: flex;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="head">
+    <img class="logo" src="./assets/logofinal.png" alt="School Logo">
+    <div class="header-text">
+      <div class="heading-wrapper">
+        <h1>A LITTLE FLOWER ACADEMY</h1>
+      </div>
+      <h3 class="tagline">CREATING THE FUTURE</h3>
+    </div>
+  </header>
+
+  <!-- Gallery Section -->
+  <h2 class="gallery-heading">Gallery</h2>
+  <div id="gallery-container" class="container"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="" alt="Zoomed Image" />
+  </div>
+
+  <!-- Pagination -->
+  <div id="pagination-controls" style="text-align:center; padding: 20px 0; display:none;">
+    <button id="prevBtn" onclick="changePage(-1)" style="padding:10px 24px; margin:0 8px; border:none; border-radius:8px; background:linear-gradient(135deg,#2575fc,#6a11cb); color:#fff; font-weight:bold; font-size:15px; cursor:pointer;">← Previous</button>
+    <span id="pageInfo" style="font-size:16px; font-weight:bold; color:#333; vertical-align:middle;"></span>
+    <button id="nextBtn" onclick="changePage(1)" style="padding:10px 24px; margin:0 8px; border:none; border-radius:8px; background:linear-gradient(135deg,#2575fc,#6a11cb); color:#fff; font-weight:bold; font-size:15px; cursor:pointer;">Next →</button>
+  </div>
+
+  <script>
+  let currentPage = 1;
+  const IMAGES_PER_PAGE = 10;
+
+  function showLightbox(src) {
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    lightboxImg.src = src;
+    lightbox.style.display = "flex";
+  }
+
+  function closeLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    lightbox.style.display = "none";
+  }
+
+  async function loadGalleryPage(page) {
+    const container = document.getElementById("gallery-container");
+    container.innerHTML = '<p>Loading...</p>';
+
+    try {
+      const res = await fetch(`https://school-backend-1-xywk.onrender.com/api/images/all?page=${page}&limit=${IMAGES_PER_PAGE}`);
+      const data = await res.json();
+
+      if (data.success && data.images && data.images.length > 0) {
+        container.innerHTML = '';
+        data.images.forEach(image => {
+          const img = document.createElement("img");
+          img.src = image.cloudinaryUrl;
+          img.alt = "Uploaded photo";
+          img.onclick = () => showLightbox(image.cloudinaryUrl);
+          container.appendChild(img);
+        });
+
+        // Update pagination controls
+        const { pagination } = data;
+        currentPage = pagination.page;
+        document.getElementById("pagination-controls").style.display = "block";
+        document.getElementById("pageInfo").textContent = `Page ${pagination.page} of ${pagination.pages}`;
+        document.getElementById("prevBtn").disabled = pagination.page <= 1;
+        document.getElementById("nextBtn").disabled = pagination.page >= pagination.pages;
+        document.getElementById("prevBtn").style.opacity = pagination.page <= 1 ? '0.5' : '1';
+        document.getElementById("nextBtn").style.opacity = pagination.page >= pagination.pages ? '0.5' : '1';
+      } else {
+        container.innerHTML = '<p>No images found.</p>';
+        document.getElementById("pagination-controls").style.display = "none";
+      }
+    } catch (err) {
+      console.error('Error loading images:', err);
+      container.innerHTML = '<p>Failed to load images.</p>';
+    }
+  }
+
+  function changePage(direction) {
+    loadGalleryPage(currentPage + direction);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  loadGalleryPage(1);
+</script>
+
+
+  <!-- Footer -->
+  <div class="row mt-5 p-4 bg-light">
+    <div class="col-lg-4 col-md-4 col-sm-12">
+      <div class="mu-footer-widget">
+        <h4>Student Help</h4>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./syllabus.html">Syllabus</a></li>
+          <li><a href="./gallery.html">Gallery</a></li>
+          <li><a href="./notices.html">Notice</a></li>
+          <li><a href="./error.html">Error 404</a></li>                  
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-4 col-sm-12">
+      <div class="mu-footer-widget">
+        <h4>Contact</h4>
+        <address>
+          <p>Jarmune road, Bagodar, Giridih (825322)</p>
+          <p>Phone: (+91)8809519660 </p>
+          <p>Website: www.alittlefloweracdemy.com</p>
+          <p>Email: alfabagodar123@gmail.com</p>
+        </address>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-4 col-sm-12">
+      <div class="mu-footer-widget">
+        <h4>Our location</h4>
+        <div class="map-container">
+          <a href="https://maps.app.goo.gl/5jfVwZ2qWWghkch3A" target="_blank">
+            <img class="map" src="./assets/map.png" alt="Google Map" style="max-width: 100%; border-radius: 8px;">
+          </a>
+        </div>              
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

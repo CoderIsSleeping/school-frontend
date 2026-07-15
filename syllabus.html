@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Syllabus - A Little Flower Academy</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .syllabus-section {
+      padding: 60px 15px;
+    }
+
+    .syllabus-title {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 40px;
+    }
+
+    .syllabus-list {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .syllabus-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .syllabus-item:last-child {
+      border-bottom: none;
+    }
+
+    .syllabus-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .pdf-icon {
+      color: red;
+      font-size: 24px;
+    }
+
+    .syllabus-actions a {
+      margin-left: 10px;
+    }
+
+    .mu-footer-widget {
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="head">
+    <img class="logo" src="./assets/logofinal.png" alt="School Logo">
+    <div class="header-text">
+      <div class="heading-wrapper">
+        <h1>A LITTLE FLOWER ACADEMY</h1>
+      </div>
+      <h3 class="tagline">CREATING THE FUTURE</h3>
+    </div>
+  </header>
+
+  <!-- Syllabus List -->
+  <section class="syllabus-section container">
+    <h2 class="syllabus-title">📚 Syllabus List</h2>
+    <div class="syllabus-list">
+      
+      <div class="syllabus-item">
+        <div class="syllabus-name">
+          <span class="pdf-icon">📄</span> Class 1
+        </div>
+        <div class="syllabus-actions">
+          <a href="./assets/syllabus/class1.pdf" target="_blank" class="btn btn-sm btn-outline-primary">View</a>
+          <a href="./assets/syllabus/class1.pdf" download class="btn btn-sm btn-outline-success">Download</a>
+        </div>
+      </div>
+
+      <div class="syllabus-item">
+        <div class="syllabus-name">
+          <span class="pdf-icon">📄</span> Class 2
+        </div>
+        <div class="syllabus-actions">
+          <a href="./assets/syllabus/class2.pdf" target="_blank" class="btn btn-sm btn-outline-primary">View</a>
+          <a href="./assets/syllabus/class2.pdf" download class="btn btn-sm btn-outline-success">Download</a>
+        </div>
+      </div>
+
+      <div class="syllabus-item">
+        <div class="syllabus-name">
+          <span class="pdf-icon">📄</span> Class 3
+        </div>
+        <div class="syllabus-actions">
+          <a href="./assets/syllabus/class3.pdf" target="_blank" class="btn btn-sm btn-outline-primary">View</a>
+          <a href="./assets/syllabus/class3.pdf" download class="btn btn-sm btn-outline-success">Download</a>
+        </div>
+      </div>
+
+      <!-- Add more syllabus-item blocks for other classes -->
+
+    </div>
+  </section>
+
+  <!-- Footer (Unchanged) -->
+  <div class="row">
+    <div class="col-lg-4 col-md-4 col-sm-12">
+      <div class="mu-footer-widget">
+        <h4>Student Help</h4>
+        <ul>
+          <li><a href="">Home</a></li>
+          <li><a href="">Syllabus</a></li>
+          <li><a href="">Gallery</a></li>
+          <li><a href="">Notice</a></li>
+          <li><a href="">error 404</a></li>                  
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-4 col-sm-12">
+      <div class="mu-footer-widget">
+        <h4>Contact</h4>
+        <address>
+          <p>Jarmune road, Bagodar, Giridih (825322)</p>
+          <p>Phone: (+91)8809519660 </p>
+          <p>Website: www.alittlefloweracdemy.com</p>
+          <p>Email: alfabagodar123@gmail.com</p>
+        </address>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-4 col-sm-12">
+      <div class="mu-footer-widget">
+        <h4>Our location</h4>
+        <div class="map-container">
+          <a href="https://maps.app.goo.gl/5jfVwZ2qWWghkch3A" target="_blank">
+            <img class="map" src="./assets/map.png" alt="Google Map" style="max-width: 100%; border-radius: 8px;">
+          </a>
+        </div>              
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

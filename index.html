@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="assets/logofinal.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>School</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="head">
+    <img class="logo" src="./assets/logofinal.png" alt="School Logo">
+    <div class="header-text">
+      <div class="heading-wrapper">
+        <h1>A LITTLE FLOWER ACADEMY</h1>
+      </div>
+      <h3 class="tagline">CREATING THE FUTURE</h3>
+    </div>
+  </header>
+<div class="middle items">
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+  <div class="sidebar" id="sidebar">
+    <a href="#" class="nav-link">Home</a>
+
+    <div class="mobile-dropdown">
+      <a href="#" class="nav-link" onclick="toggleSubmenu(event)">About Us ▾</a>
+      <div class="submenu">
+        <a href="./vision.html" class="dropdown-item">Vision and Mission</a>
+        <a href="./principal.html" class="dropdown-item">Principal Desk</a>
+      </div>
+    </div>
+
+    <a href="./coming.html" class="nav-link">Admission</a>
+
+    <div class="mobile-dropdown">
+      <a href="#" class="nav-link" onclick="toggleSubmenu(event)">Academics ▾</a>
+      <div class="submenu">
+        <a href="./coming.html" class="dropdown-item">Syllabus</a>
+        <a href="./housesystem.html" class="dropdown-item">House System</a>
+        <a href="./timetable.html" class="dropdown-item">Time-Table</a>
+      </div>
+    </div>
+
+    <div class="mobile-dropdown">
+      <a href="#" class="nav-link" onclick="toggleSubmenu(event)">Facilities ▾</a>
+      <div class="submenu">
+        <a href="./transport.html" class="dropdown-item">Transport</a>
+        <a href="./sports.html" class="dropdown-item">Sports</a>
+        <a href="./security.html" class="dropdown-item">Security</a>
+        <a href="./smart.html" class="dropdown-item">Smart Class</a>
+      </div>
+    </div>
+
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="#contactss" class="nav-link">Contact</a>
+  </div>
+
+  <div class="container">
+    <header class="d-flex justify-content-center py-3 nav-wrapper">
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a href="#" class="nav-link active">Home</a></li>
+
+        <li class="nav-item position-relative">
+          <a href="#" class="nav-link" onclick="toggleDropdown(event)">About Us</a>
+          <div class="dropdown-content bg-white shadow rounded p-2">
+            <a href="./vision.html" class="dropdown-item">Vision and Mission</a>
+            <a href="./principal.html" class="dropdown-item">Principal Desk</a>
+          </div>
+        </li>
+
+        <li class="nav-item"><a href="./coming.html" class="nav-link">Admission</a></li>
+
+        <li class="nav-item position-relative">
+          <a href="#" class="nav-link" onclick="toggleDropdown(event)">Academics</a>
+          <div class="dropdown-content bg-white shadow rounded p-2">
+            <a href="./coming.html" class="dropdown-item">Syllabus</a>
+            <a href="./housesystem.html" class="dropdown-item">House System</a>
+            <a href="./timetable.html" class="dropdown-item">Time-Table</a>
+          </div>
+        </li>
+
+        <li class="nav-item position-relative">
+          <a href="#" class="nav-link" onclick="toggleDropdown(event)">Facilities</a>
+          <div class="dropdown-content bg-white shadow rounded p-2">
+            <a href="./transport.html" class="dropdown-item">Transport</a>
+            <a href="./sports.html" class="dropdown-item">Sports</a>
+            <a href="./security.html" class="dropdown-item">Security</a>
+            <a href="./smart.html" class="dropdown-item">Smart Class</a>
+          </div>
+        </li>
+
+        <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li class="nav-item"><a href="#contactss" class="nav-link">Contact</a></li>
+      </ul>
+    
+  </div>
+   <!-- ✅ Sliding Notice Bar -->
+ <div class="notice-bar">
+  <div class="notice-track" id="ticker">
+    <!-- JS will insert short notices -->
+  </div>
+</div>
+  <div class="slider-container">
+  <div class="slide active">
+    <img src="./assets/inspiring.jpg" alt="Slide 1" />
+    <div class="text-content">
+      <h2>Inspiring</h2>
+      <p>Inspiring young minds to dream big and think beyond limits.</p>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="./assets/nurturing.jpg" alt="Slide 2" />
+    <div class="text-content">
+      <h2>Nurturing</h2>
+      <p>Providing a caring environment that builds confidence and curiosity.</p>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="./assets/innovation.jpg" alt="Slide 3" />
+    <div class="text-content">
+      <h2>Innovative</h2>
+      <p>Blending tradition with technology for a modern learning experience.</p>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="./assets/empowering.jpg" alt="Slide 4" />
+    <div class="text-content">
+      <h2>Empowering</h2>
+      <p>Empowering students with knowledge, values, and leadership.</p>
+    </div>
+  </div>
+</div>
+
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80" alt="School students learning">
+      </div>
+      <div class="about-text">
+        <h2>ABOUT US</h2>
+        <p>
+          Welcome to A Little Flower Academy, where we nurture minds and shape futures. Our mission is to
+          provide a safe, inclusive, and intellectually stimulating environment that empowers students to
+          achieve academic excellence and personal growth. We focus on developing critical thinking, creativity,
+          and strong moral values that last a lifetime.
+        </p>
+      </div>
+    </div>
+  </section>
+
+<div class="main-section">
+  <!-- Gallery Section -->
+  <div class="section gallery-section">
+    <h2>Gallery</h2>
+    <div class="gallery-container">
+      <img src="./gallery/img (2).jpg" alt="School Event">
+      <img src="./gallery/img (4).jpg" alt="Classroom Activity">
+      <img src="./gallery/img (9).jpg" alt="Annual Day">
+    </div>
+    <a href="gallery.html">More ➜</a>
+  </div>
+
+  <!-- Notice Section -->
+  <div class="section notice-section">
+    <h2>Notices</h2>
+    <div class="notice-container" id="noticeContainer">
+      <!-- JS will insert detailed notices -->
+    </div>
+    <a href="notices.html">More ➜</a>
+  </div>
+</div>
+
+</div>
+<div class="message-full-section">
+
+  <!-- Principal's Message -->
+  <div class="message-title">
+    <h2>Principal's Message</h2>
+  </div>
+  <div class="message-row">
+    <div class="message-img">
+      <img src="./assets/how-to-become-a-principal.jpg" alt="Principal">
+    </div>
+    <div class="message-text">
+      <p>
+        Modern education is all about helping children realize their full potential, aspirations, hopes and dreams. As a parent, you want to ensure that your child receives the right knowledge to face future challenges with confidence and courage. We at LFA strive to support you in your efforts.
+        <br><br>
+        Education is not just a process of giving knowledge for a future job but a lifelong process that creates an understanding of moral and ethical values to guide one's life and make students responsible citizens.
+        <br><br>
+        At A Little Flower Academy Bagodar, we aim to provide quality education in academics, cultural work, sports and co-curricular activities with discipline. Teachers, parents and the school authorities must work together to create a caring, respectful, disciplined and safe environment for students.
+        <br><br>
+        Respect for one's elders, especially teachers and parents, must be instilled in our younger generation. A student who has respect for the teacher will be more receptive to authority and learning, and in turn, will uphold the values of the school.
+      </p>
+    </div>
+  </div>
+
+  <!-- Chairman's Message -->
+  <div class="message-title">
+    <h2>Chairman's Message</h2>
+  </div>
+  <div class="message-row reverse">
+    <div class="message-img">
+      <img src="./assets/chairman-job-title-chairman-job-title-nameplate-99842089.webp" alt="Chairman">
+    </div>
+    <div class="message-text">
+      <p>
+Dear Students, Parents, and Members of the A.L.F.A Community,<br><br>
+
+Welcome to A Little Flower Academy’s official website. As Chairman, I am honored to share our vision of providing a holistic education that nurtures academic excellence, character, and lifelong learning.<br><br>
+
+At our academy, we empower students with essential skills, strong values, and a spirit of inquiry. Our dedicated educators use modern teaching methods to prepare students for future challenges while fostering creativity and critical thinking.<br><br>
+
+We also emphasize co-curricular activities, sports, and service to ensure balanced growth. With modern infrastructure and integrated technology, we aim to create engaging, future-ready classrooms.<br><br>
+
+This platform is your window into our school community — stay connected, informed, and involved. I thank our teachers, staff, and parents for their constant support in shaping young minds.<br><br>
+
+Let us work together to inspire every student to reach their full potential and become responsible global citizens.<br><br>
+
+Warm regards,<br>
+Chairman
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="row" id="contactss">
+  <div class="col-lg-4 col-md-4 col-sm-12">
+    <div class="mu-footer-widget">
+      <h4>Student Help</h4>
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./coming.html">Syllabus</a></li>
+        <li><a href="./gallery.html">Gallery</a></li>
+        <li><a href="./login.html" target="_blank">Admin</a></li>
+        <li><a href="./error.html">error 404</a></li>                  
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-lg-4 col-md-4 col-sm-12">
+    <div class="mu-footer-widget">
+      <h4>Contact</h4>
+      <address>
+        <p>Jarmune road, Bagodar, Giridih (825322)</p>
+        <p>Phone: (+91)8809519660 </p>
+        <p>Website: www.alittlefloweracdemy.com</p>
+        <p>Email: alfabagodar123@gmail.com</p>
+      </address>
+    </div>
+  </div>
+
+  <div class="col-lg-4 col-md-4 col-sm-12">
+    <div class="mu-footer-widget">
+      <h4>Our location</h4>
+      <div class="map-container">
+        <a href="https://maps.app.goo.gl/5jfVwZ2qWWghkch3A" target="_blank">
+          <img class="map" src="./assets/map.png" alt="Google Map">
+        </a>
+      </div>              
+    </div>
+  </div>
+</div>
+<script>
+  const backendURL = 'https://school-backend-1-xywk.onrender.com'; // Change to your live backend URL after deployment
+
+  // Notice loading function
+  async function loadNotices() {
+  try {
+    // Fetch all notices
+    const res = await fetch(`${backendURL}/api/notices/all`);
+    const data = await res.json();
+
+    const ticker = document.getElementById("ticker");
+    const container = document.getElementById("noticeContainer");
+
+    // Sort notices by createdAt descending to get latest first
+    if (data.success && data.notices.length > 0) {
+      const sorted = data.notices.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      const latestThree = sorted.slice(0, 3);
+
+      // Show ticker with all 3 notice headings separated by space or bullets
+      ticker.innerHTML = latestThree.map(n => `<span class="notice-item">📢 ${n.heading}</span>`).join(' ');
+
+      // Show detailed notices for latest 3 only
+      container.innerHTML = latestThree.map(n => `
+        <div class="notice-box">
+          <h3>${n.heading}</h3>
+          <p>${n.details}</p>
+          <small>${new Date(n.createdAt).toLocaleString()}</small>
+        </div>
+      `).join('');
+    } else {
+      ticker.textContent = "No notices available.";
+      container.textContent = "No notices found.";
+    }
+  } catch (error) {
+    console.error('Error loading notices:', error);
+  }
+}
+
+
+  // Gallery lightbox show
+  function showLightbox(src) {
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    lightboxImg.src = src;
+    lightbox.style.display = "flex";
+  }
+
+  // Gallery lightbox close
+  function closeLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    lightbox.style.display = "none";
+  }
+
+  // Gallery loading function
+  async function loadGallery() {
+    try {
+      const res = await fetch(`${backendURL}/api/images/all?page=1&limit=8`);
+      const data = await res.json();
+      const container = document.querySelector(".gallery-container");
+      container.innerHTML = "";
+
+      if (data.success && data.images.length > 0) {
+        data.images.forEach(image => {
+          const img = document.createElement("img");
+          img.src = image.cloudinaryUrl;
+          img.alt = "School Event";
+          img.style.cursor = "pointer";
+          img.onclick = () => showLightbox(img.src);
+          container.appendChild(img);
+        });
+      } else {
+        container.textContent = "No images found.";
+      }
+    } catch (error) {
+      console.error('Error loading gallery images:', error);
+      const container = document.querySelector(".gallery-container");
+      container.textContent = "Failed to load images.";
+    }
+  }
+
+  // Initialize the page content
+  loadNotices();
+  loadGallery();
+
+  // Dropdown and menu toggle functions (already in your code, just keep here)
+  function toggleDropdown(e) {
+    e.preventDefault();
+    const link = e.target;
+    const dropdown = link.nextElementSibling;
+
+    document.querySelectorAll('.dropdown-content').forEach(menu => {
+      if (menu !== dropdown) menu.style.display = 'none';
+    });
+
+    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function toggleSubmenu(event) {
+    event.preventDefault();
+    const parent = event.target.parentElement;
+    parent.classList.toggle("open");
+  }
+
+  document.addEventListener("click", function(e) {
+    const isDropdown = e.target.classList.contains("nav-link") &&
+                       e.target.nextElementSibling?.classList?.contains("dropdown-content");
+    const insideDropdown = e.target.closest(".dropdown-content");
+
+    if (!isDropdown && !insideDropdown) {
+      document.querySelectorAll(".dropdown-content").forEach(menu => menu.style.display = "none");
+    }
+  });
+
+  // Slide show logic (keep your existing code for slides)
+  const slides = document.querySelectorAll('.slide');
+  let index = 0;
+
+  function showSlide() {
+    slides.forEach((slide, i) => {
+      slide.classList.remove('active');
+      if (i === index) slide.classList.add('active');
+    });
+    index = (index + 1) % slides.length;
+  }
+
+  setInterval(showSlide, 3000);
+</script>
+
+
+  
+</body>
+</html>

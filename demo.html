@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notice Ticker with Cards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    /* ✅ Notice Ticker */
+    .notice-bar {
+      overflow: hidden;
+      background: #ffeeba;
+      border: 1px solid #f5c06f;
+      color: #856404;
+      padding: 12px 0;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .notice-track {
+      display: inline-block;
+      white-space: nowrap;
+      animation: scrollLeft 20s linear infinite;
+    }
+
+    .notice-item {
+      display: inline-block;
+      margin-right: 60px;
+      font-size: 16px;
+    }
+
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(100%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+   
+  </style>
+</head>
+<body>
+
+
+
+  <!-- ✅ Sliding Notice Bar -->
+ <div class="notice-bar">
+  <div class="notice-track" id="ticker">
+    <!-- JS will insert short notices -->
+  </div>
+</div>
+    <!-- Notice Cards -->
+<div class="notice-container" id="noticeContainer">
+  <!-- JS will insert detailed notices -->
+</div>
+
+<a href="/notices.html">More ➜</a>
+
+  <!-- ✅ Feature Cards -->
+ 
+<script>
+  async function loadNotices() {
+    const res = await fetch("/notice/latest");
+    const notices = await res.json();
+
+    // Ticker
+    const ticker = document.getElementById("ticker");
+    ticker.innerHTML = notices.map(n => `
+      <span class="notice-item">📢 ${n.title}</span>
+    `).join("");
+
+    // Detailed container
+    const container = document.getElementById("noticeContainer");
+    container.innerHTML = notices.map(n => `
+      <div class="notice-box">
+        <h3>${n.title}</h3>
+        <p>${n.message}</p>
+        <small>${new Date(n.createdAt).toLocaleString()}</small>
+      </div>
+    `).join("");
+  }
+
+  loadNotices();
+</script>
+</body>
+</html>
