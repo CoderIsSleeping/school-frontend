@@ -23,11 +23,11 @@
       background: #fff;
       color: #333;
       border-radius: 15px;
-      padding: 40px 30px 90px 30px; /* Extra bottom for buttons */
+      padding:40px 30px; /* Extra bottom for buttons */
       max-width: 600px;
       width: 100%;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-      position: relative;
+      
       min-height: 580px;
       display: flex;
       flex-direction: column;
@@ -75,18 +75,19 @@
       box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
     }
 
-    .admin-links {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 24px;
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      width: 100%;
-      padding: 0 30px;
-      box-sizing: border-box;
-    }
+    .admin-links{
+
+      display:flex;
+
+      gap:20px;
+
+      justify-content:center;
+
+      margin-top:30px;
+
+      flex-wrap:wrap;
+
+      }
 
     .admin-links button {
       width: auto;
@@ -111,6 +112,62 @@
         width: 100%;
       }
     }
+
+    .teacher-card{
+
+border:1px solid #ddd;
+
+border-radius:10px;
+
+padding:15px;
+
+margin-bottom:15px;
+
+background:#fafafa;
+
+}
+
+.teacher-card h4{
+
+margin-bottom:8px;
+
+color:#2575fc;
+
+}
+
+.teacher-card p{
+
+margin:5px 0;
+
+}
+
+.teacher-buttons{
+
+display:flex;
+
+gap:10px;
+
+margin-top:15px;
+
+}
+
+.teacher-buttons button{
+
+flex:1;
+
+}
+
+.approve-btn{
+
+background:#28a745 !important;
+
+}
+
+.reject-btn{
+
+background:#dc3545 !important;
+
+}
   </style>
 </head>
 <body>
@@ -123,6 +180,22 @@
       <input type="file" id="images" name="images" accept="image/*" multiple required>
       <button type="submit">Upload Photos</button>
     </form>
+
+        <hr>
+
+    <div id="teacherApprovalSection">
+
+        <h2>Pending Teacher Requests</h2>
+
+        <div id="teacherRequests">
+
+            <p>Loading...</p>
+
+        </div>
+
+    </div>
+
+    <hr>
 
     <!-- Post Notice Section -->
     <div id="noticeSection"></div>
@@ -186,10 +259,15 @@
 
     if (user.role === "teacher") {
 
-      document.getElementById("noticeSection").style.display = "none";
+     document.getElementById("teacherApprovalSection").style.display="none";
 
-      document.getElementById("noticeManageBtn").style.display = "none";
+      document.getElementById("noticeSection").style.display="none";
 
+      document.getElementById("noticeManageBtn").style.display="none";
+
+    }
+    else{
+      loadPendingTeachers();
     }
 
   } catch (err) {
@@ -211,6 +289,92 @@
         window.location.href = "login.html";
 
     }
+
+    async function loadPendingTeachers() {
+
+    const container = document.getElementById("teacherRequests");
+
+    const token = localStorage.getItem("token");
+
+    container.innerHTML = "<p>Loading...</p>";
+
+    try {
+
+        const response = await fetch(
+            `${backendURL}/api/auth/pending-teachers`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!data.success) {
+
+            container.innerHTML =
+                "<p>Unable to load requests.</p>";
+
+            return;
+
+        }
+
+        if (data.teachers.length === 0) {
+
+            container.innerHTML =
+                "<p>No pending teacher requests.</p>";
+
+            return;
+
+        }
+
+        container.innerHTML = "";
+
+        data.teachers.forEach((teacher) => {
+
+            container.innerHTML += `
+
+            <div class="teacher-card">
+
+                <h4>${teacher.name}</h4>
+
+                <p><strong>Email:</strong> ${teacher.email}</p>
+
+                <div class="teacher-buttons">
+
+                    <button
+                        class="approve-btn"
+                        onclick="approveTeacher('${teacher._id}')"
+                    >
+                        Approve
+                    </button>
+
+                    <button
+                        class="reject-btn"
+                        onclick="rejectTeacher('${teacher._id}')"
+                    >
+                        Reject
+                    </button>
+
+                </div>
+
+            </div>
+
+            `;
+
+        });
+
+    }
+
+    catch (err) {
+
+        container.innerHTML =
+            "<p>Server error.</p>";
+
+    }
+
+}
 
 
     // Submit handler for image upload
