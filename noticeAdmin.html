@@ -103,10 +103,59 @@
     const backendURL = 'https://school-backend-1-xywk.onrender.com'; // Change to your deployed URL
 
     // Secure Admin Check
-    if(!localStorage.getItem('token')) {
-      alert('Admin login required');
-      window.location.href = 'login.html';
+   async function authenticateUser(){
+
+    const token = localStorage.getItem("token");
+
+    if(!token){
+
+        window.location.href="login.html";
+        return;
+
     }
+
+    try{
+
+        const response = await fetch(
+            `${backendURL}/api/auth/me`,
+            {
+                headers:{
+                    Authorization:`Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if(!data.success){
+
+            localStorage.clear();
+
+            window.location.href="login.html";
+
+            return;
+
+        }
+
+        if(data.user.role!=="admin"){
+
+            window.location.href="admin.html";
+
+            return;
+
+        }
+
+    }
+
+    catch(err){
+
+        localStorage.clear();
+
+        window.location.href="login.html";
+
+    }
+
+}
 
     async function loadAdminNotices() {
       const container = document.getElementById("noticeList");
@@ -153,7 +202,11 @@
       }
     }
 
+    authenticateUser().then(()=>{
+
     loadAdminNotices();
+
+});
     window.deleteNotice = deleteNotice;
   </script>
 </body>
