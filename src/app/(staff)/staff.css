@@ -1,0 +1,45 @@
+.staff { min-height: 100dvh; background: var(--tint); }
+.field { display: grid; gap: 0.3rem; }
+.field label { font-weight: 650; }
+.field small { color: #4a4f86; font-size: 1rem; }
+.field :is(input, textarea) { width: 100%; padding: 0.7rem 0.85rem 0.55rem; border: 2px solid #8c93bd; border-radius: 0.3rem; background: #fff; }
+.field :is(input, textarea):focus { border-color: var(--wall); outline: 2px solid var(--wall); outline-offset: 0; }
+.field textarea { resize: vertical; }
+.staff form { display: grid; gap: 1.1rem; }
+.form-error { color: #b3211a; font-weight: 600; }
+.form-done { color: #0b6b40; font-weight: 600; }
+:is(.form-error, .form-done):not(:empty) { margin-top: 0.9rem; }
+.button.danger { color: #b3211a; }
+.button.danger:hover:not(:disabled), .button.danger.solid { background: #b3211a; border-color: #b3211a; color: #fff; }
+
+.login { position: relative; overflow: hidden; min-height: 100dvh; display: grid; place-items: center; padding: 2rem 1.25rem; background: var(--sun); }
+.login .painted-flower { width: max(68rem, 105vw); left: calc(50% - max(68rem, 105vw) / 2); top: calc(50% - max(68rem, 105vw) / 2); animation: turn-in 1.4s var(--swing-ease) both; animation-timeline: auto; }
+.login .painted-flower i:nth-child(4n + 1) { background: var(--leaf); }
+@keyframes turn-in { from { transform: rotate(-60deg) scale(0.4); } }
+.login-box { position: relative; width: min(100%, 27rem); padding: 2rem 2.25rem 1.75rem; background: #fff; border-radius: 0 4rem 0 4rem; }
+.login-home { display: block; width: 6rem; margin-bottom: 0.9rem; }
+.login h1 { font-size: 2.4rem; font-stretch: 80%; margin-bottom: 1.25rem; }
+.login .text-button { margin-top: 0.9rem; }
+.login-help { font-size: 1.0625rem; margin-top: 0.4rem; }
+
+.staff-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.6rem var(--gutter); background: #fff; }
+.staff-main { max-width: 72rem; margin: 0 auto; padding: clamp(1.75rem, 4vw, 3rem) var(--gutter) 5rem; }
+.staff-main > h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-stretch: 80%; margin: 0.25rem 0 1.5rem; overflow-wrap: anywhere; }
+.staff-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem; }
+.staff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.25rem; align-items: start; }
+.staff-card { background: #fff; padding: 1.6rem; }
+.staff-card.wide { grid-column: 1 / -1; }
+.staff-card h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+.rows > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+.rows > li > div:first-child { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; }
+.rows :is(h2, h3) { font-size: 1.35rem; margin-bottom: 0.3rem; line-height: 1.15; }
+.rows p { white-space: pre-line; }
+.rows time { color: #4a4f86; }
+.photo-admin { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.25rem; }
+.photo-admin li { background: #fff; }
+.photo-admin img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo-admin li > div { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.7rem 0.8rem; font-size: 1rem; }
+.confirm { margin: auto; width: min(92vw, 27rem); border: 0; padding: 1.75rem; color: var(--ink); overflow-wrap: anywhere; }
+.confirm::backdrop { background: rgb(15 17 74 / 0.6); }
+.confirm h2 { font-size: 1.8rem; margin-bottom: 0.7rem; }
+.confirm .button-row { margin-top: 1.4rem; justify-content: end; }
