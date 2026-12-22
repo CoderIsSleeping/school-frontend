@@ -32,7 +32,7 @@
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 .flower { position: absolute; width: var(--size); height: var(--size); left: calc(70% - var(--size) / 2); top: calc(50% - var(--size) / 2); }
-.flower-spin { position: absolute; inset: 0; transform: rotate(calc((var(--home) - var(--turn) * 90) * 1deg)); transition: transform 1.5s var(--swing-ease); }
+.flower-spin { position: absolute; inset: 0; transform: rotate(calc((var(--home) - var(--turn) * 90) * 1deg)); transition: transform 1s var(--swing-ease); }
 .petal, .petal-back { position: absolute; bottom: 50%; transform-origin: 50% 100%; }
 .petal { left: 30.5%; width: 39%; height: 50%; transform: rotate(calc(var(--i) * 90deg)); animation: bloom 1s var(--swing-ease) both; animation-delay: calc(0.25s + var(--i) * 0.11s); cursor: pointer; }
 .petal-back { left: 35%; width: 30%; height: 50%; clip-path: url(#petal); transform: rotate(calc(45deg + var(--i) * 90deg)); animation: bloom-back 1s var(--swing-ease) both; animation-delay: calc(0.1s + var(--i) * 0.11s); }
@@ -42,11 +42,11 @@
 .petal-back:nth-child(4) { background: var(--ink); }
 @keyframes bloom { from { transform: rotate(calc(var(--i) * 90deg - 70deg)) scale(0); } }
 @keyframes bloom-back { from { transform: rotate(calc(45deg + var(--i) * 90deg - 110deg)) scale(0); } }
-.petal-clip { position: absolute; inset: 0; clip-path: url(#petal); transform-origin: 50% 100%; transform: scale(0.92); transition: transform 1.5s var(--swing-ease); }
+.petal-clip { position: absolute; inset: 0; clip-path: url(#petal); transform-origin: 50% 100%; transform: scale(0.92); transition: transform 1s var(--swing-ease); }
 .petal[data-active="true"] { z-index: 1; }
 .petal[data-active="true"] .petal-clip { transform: scale(1.08); }
 /* Counter-turn, so the children in the photos always stay upright. */
-.petal-photo { position: absolute; inset: -22%; transform: rotate(calc((var(--turn) * 90 - var(--home) - var(--i) * 90) * 1deg)); transition: transform 1.5s var(--swing-ease); }
+.petal-photo { position: absolute; inset: -22%; transform: rotate(calc((var(--turn) * 90 - var(--home) - var(--i) * 90) * 1deg)); transition: transform 1s var(--swing-ease); }
 .petal-photo img { width: 100%; height: 100%; object-fit: cover; }
 .flower-centre { position: absolute; left: 50%; top: 50%; width: 5.25rem; height: 5.25rem; translate: -50% -50%; border: 0; border-radius: 50%; background: var(--sun); display: grid; place-items: center; animation: pop 0.6s 0.9s var(--swing-ease) both; }
 .flower-centre svg { width: 1.9rem; fill: var(--ink); }
@@ -63,22 +63,20 @@
   .flower { position: relative; left: auto; top: auto; margin: 2.25rem 0 -38vw calc(50% - var(--size) / 2); }
 }
 
-/* About, then a circle of children opening into the full photo */
-.about { padding: clamp(4rem, 10vw, 9rem) var(--gutter) clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: 1fr 2.6fr; gap: 1.5rem 3rem; align-items: start; }
-.about h2 { font-size: 1.6rem; padding-top: 0.5rem; }
-.about-lead { font-size: clamp(2.1rem, 5vw, 4.6rem); line-height: 1.02; font-weight: 700; font-stretch: 80%; letter-spacing: -0.02em; text-wrap: balance; }
-.about-rest { grid-column: 2; max-width: 40rem; font-size: 1.3rem; }
-.opening { height: min(92svh, 62vw); overflow: hidden; }
-.opening img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+/* About */
+.about { overflow: clip; background: var(--pink); display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem clamp(2.5rem, 7vw, 8rem); align-items: center; padding: clamp(3.5rem, 7vw, 7rem) var(--gutter); }
+.about-photo { position: relative; }
+.about-photo .painted-flower { width: 88%; left: -30%; top: -24%; }
+.about-photo .painted-flower i:nth-child(4n + 3) { background: var(--leaf); }
+.about-photo img { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 40rem; object-fit: cover; border-radius: var(--leaf-corner); }
 @supports (animation-timeline: view()) {
-  .opening img { animation: open-circle 1s linear both; animation-timeline: view(); animation-range: entry 25% cover 50%; }
+  .about-photo img { animation: open-photo 1s linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
 }
-@keyframes open-circle { from { clip-path: circle(16% at 50% 55%); scale: 1.18; } to { clip-path: circle(75% at 50% 55%); scale: 1; } }
-@media (max-width: 860px) {
-  .about { grid-template-columns: 1fr; }
-  .about-rest { grid-column: 1; }
-  .opening { height: 82vw; }
-}
+@keyframes open-photo { from { clip-path: circle(24% at 50% 55%); } to { clip-path: circle(72% at 50% 50%); } }
+.about h2 { font-size: 1.7rem; margin-bottom: 1.1rem; }
+.about-lead { font-size: clamp(2.1rem, 4.1vw, 4.2rem); line-height: 1.02; font-weight: 700; font-stretch: 80%; letter-spacing: -0.02em; text-wrap: balance; margin-bottom: 1.4rem; }
+.about-copy > p:last-child { max-width: 36rem; font-size: 1.3rem; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } .about-photo { order: 2; } .about-photo .painted-flower { width: 70%; top: -9%; } }
 
 .section-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
 
@@ -129,6 +127,12 @@
 .house .house-figure { position: absolute; left: 1.5rem; bottom: 1.5rem; width: min(18rem, 24vw); }
 .house-text { position: absolute; right: 1.5rem; bottom: 1.3rem; width: 15rem; opacity: 0; transition: opacity 0.2s; }
 .house[data-draw="true"] .house-text { opacity: 1; transition: opacity 0.4s 0.45s; }
+/* This emblem's lettering runs to the edge of the file, so give it a margin. */
+.house-logo[src*="aryabhat"] { background: #fff; padding: 0.4rem 0.9rem 0.6rem; }
+/* The emblem sits at the foot of a closed panel and rises above the text when it opens. */
+.house-logo { position: absolute; right: 1.5rem; bottom: 1.5rem; width: calc(100% - 3rem); max-width: 15rem; border-radius: 0 1.8rem 0 1.8rem; transition: bottom 0.7s var(--swing-ease); }
+.house[data-draw="true"] .house-logo { width: 15rem; max-height: 14rem; object-fit: contain; object-position: 0 100%; bottom: 13rem; }
+.house[data-draw="true"].house-archimedes .house-logo { width: 14rem; right: 2.5rem; }
 .house:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: -6px; }
 
 .house-figure { overflow: visible; fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -142,6 +146,8 @@
   .house[data-draw="true"] { height: 29rem; }
   .house .house-figure { width: 12.5rem; bottom: auto; top: 4.4rem; left: 1.6rem; }
   .house:not([data-draw="true"]) .house-figure { visibility: hidden; }
+  .house .house-logo, .house[data-draw="true"].house-archimedes .house-logo { top: 0.6rem; bottom: auto; right: 1rem; width: auto; max-width: none; height: 3.4rem; border-radius: 0 0.8rem 0 0.8rem; }
+  .house[data-draw="true"] .house-logo { top: 0.6rem; bottom: auto; right: 1rem; width: auto; height: 4rem; }
   .house-text { left: 1.5rem; right: 1.5rem; width: auto; }
 }
 

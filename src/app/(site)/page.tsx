@@ -3,6 +3,7 @@ import { FlowerHero } from "@/components/FlowerHero";
 import { PhotoString } from "@/components/Gallery";
 import { Houses } from "@/components/Houses";
 import { LatestNotices, NoticeTicker } from "@/components/Notices";
+import { PaintedFlower } from "@/components/PetalShape";
 import { Photo } from "@/components/Photo";
 import { CHAIRMAN_MESSAGE, PRINCIPAL_MESSAGE } from "@/lib/site";
 
@@ -13,17 +14,25 @@ export default function Home() {
       <FlowerHero />
 
       <section className="about">
-        <h2>About us</h2>
-        <p className="about-lead">Welcome to A Little Flower Academy, where we nurture minds and shape futures.</p>
-        <p className="about-rest">
-          Our mission is to provide a safe, inclusive, and intellectually stimulating environment that empowers students
-          to achieve academic excellence and personal growth. We focus on developing critical thinking, creativity, and
-          strong moral values that last a lifetime.
-        </p>
+        <div className="about-photo">
+          <PaintedFlower />
+          <Photo
+            name="circle"
+            alt="Pupils sitting in a circle on the school field with basketballs"
+            focus="42% 60%"
+            sizes="(max-width: 860px) 90vw, 42vw"
+          />
+        </div>
+        <div className="about-copy">
+          <h2>About us</h2>
+          <p className="about-lead">Welcome to A Little Flower Academy, where we nurture minds and shape futures.</p>
+          <p>
+            Our mission is to provide a safe, inclusive, and intellectually stimulating environment that empowers
+            students to achieve academic excellence and personal growth. We focus on developing critical thinking,
+            creativity, and strong moral values that last a lifetime.
+          </p>
+        </div>
       </section>
-      <div className="opening">
-        <Photo name="circle" alt="Pupils sitting in a circle on the school field with basketballs" sizes="100vw" />
-      </div>
 
       <section className="home-notices">
         <div className="section-top">

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { SLIDES } from "@/lib/site";
 import { Photo } from "./Photo";
 
-const HOLD_MS = 5000;
+const HOLD_MS = 3000;
 
 export function FlowerHero() {
   // `turn` keeps counting up or down so the flower always takes the short way round.

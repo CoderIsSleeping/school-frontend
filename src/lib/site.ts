@@ -197,7 +197,5 @@ export const TIMETABLES: { label: string; file: string | null }[] = [
 ];
 
 export const SYLLABUS: { label: string; file: string | null }[] = [
-  { label: "Class 1", file: null },
-  { label: "Class 2", file: null },
-  { label: "Class 3", file: null },
-];
+  "Nursery", "UKG", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9",
+].map((label) => ({ label, file: null }));

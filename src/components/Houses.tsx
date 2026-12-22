@@ -17,6 +17,8 @@ export function Houses() {
             </button>
           </h3>
           <HouseFigure id={h.id} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="house-logo" src={`/photos/house-${h.id}.webp`} width={h.logo[0]} height={h.logo[1]} alt="" loading="lazy" />
           <p className="house-text">{h.text}</p>
         </article>
       ))}
