@@ -1,0 +1,9 @@
+# Hostinger (Apache / LiteSpeed) settings, copied into out/ by the build.
+Options -Indexes
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+# /gallery has both gallery.html and a gallery/ data folder: always serve the page.
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
