@@ -266,6 +266,18 @@ Chairman
 <script>
   const backendURL = 'https://school-backend-1-xywk.onrender.com'; // Change to your live backend URL after deployment
 
+    // Show user-entered text as plain text, never as HTML
+    function escapeHtml(value) {
+      const div = document.createElement("div");
+      div.textContent = value ?? "";
+      return div.innerHTML;
+    }
+
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+  }
+
+
   // Notice loading function
   async function loadNotices() {
   try {
@@ -282,13 +294,13 @@ Chairman
       const latestThree = sorted.slice(0, 3);
 
       // Show ticker with all 3 notice headings separated by space or bullets
-      ticker.innerHTML = latestThree.map(n => `<span class="notice-item">📢 ${n.heading}</span>`).join(' ');
+      ticker.innerHTML = latestThree.map(n => `<span class="notice-item">📢 ${escapeHtml(n.heading)}</span>`).join(' ');
 
       // Show detailed notices for latest 3 only
       container.innerHTML = latestThree.map(n => `
         <div class="notice-box">
-          <h3>${n.heading}</h3>
-          <p>${n.details}</p>
+          <h3>${escapeHtml(n.heading)}</h3>
+          <p>${escapeHtml(n.details)}</p>
           <small>${new Date(n.createdAt).toLocaleString()}</small>
         </div>
       `).join('');

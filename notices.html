@@ -95,6 +95,14 @@
   <script>
     const backendURL = 'https://school-backend-1-xywk.onrender.com'; // Change to deployed backend URL
 
+    // Show user-entered text as plain text, never as HTML
+    function escapeHtml(value) {
+      const div = document.createElement("div");
+      div.textContent = value ?? "";
+      return div.innerHTML;
+    }
+
+
     async function loadAllNotices() {
       const container = document.getElementById("allNotices");
 
@@ -108,8 +116,8 @@
 
           container.innerHTML = sortedNotices.map(notice => `
             <div class="notice-card" data-id="${notice._id}">
-              <h3>${notice.heading}</h3>
-              <p>${notice.details}</p>
+              <h3>${escapeHtml(notice.heading)}</h3>
+              <p>${escapeHtml(notice.details)}</p>
               <small>Posted on ${new Date(notice.createdAt).toLocaleString()}</small>
             </div>
           `).join('');

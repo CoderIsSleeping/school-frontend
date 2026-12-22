@@ -340,6 +340,8 @@ body {
 
 .row{
     margin-top: 10px !important;
+    margin-left: 0;
+    margin-right: 0;
     background-color: aqua;
     
 }
@@ -517,7 +519,7 @@ body {
   .logo {
     margin-top: -10px ;
     height: 100px;
-    margin-bottom: 10px
+    margin-bottom: 10px;
     height: 90px;
   }
 

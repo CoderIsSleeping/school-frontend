@@ -198,7 +198,7 @@ background:#dc3545 !important;
     <hr>
 
     <!-- Post Notice Section -->
-    <div id="noticeSection"></div>
+    <div id="noticeSection">
       <h2>Post New Notice</h2>
       <form id="noticeForm">
         <input type="text" id="title" placeholder="Notice Title" required>
@@ -211,13 +211,21 @@ background:#dc3545 !important;
     <!-- Admin management navigation -->
     <div class="admin-links">
       <button id="noticeManageBtn" onclick="window.location.href='noticeAdmin.html'">Manage All Notices</button>
-      <button onclick="window.location.href='galleryAdmin.html'">Manage All Images</button>
+      <button id="galleryManageBtn" onclick="window.location.href='galleryAdmin.html'">Manage All Images</button>
       <button onclick="logout()">Logout</button>
     </div>
   </div>
   
   <script>
     const backendURL = 'https://school-backend-1-xywk.onrender.com'; // Change to your deployed URL later
+
+    // Show user-entered text as plain text, never as HTML
+    function escapeHtml(value) {
+      const div = document.createElement("div");
+      div.textContent = value ?? "";
+      return div.innerHTML;
+    }
+
 
     async function authenticateUser() {
 
@@ -264,6 +272,8 @@ background:#dc3545 !important;
       document.getElementById("noticeSection").style.display="none";
 
       document.getElementById("noticeManageBtn").style.display="none";
+
+      document.getElementById("galleryManageBtn").style.display="none";
 
     }
     else{
@@ -337,9 +347,9 @@ background:#dc3545 !important;
 
             <div class="teacher-card">
 
-                <h4>${teacher.name}</h4>
+                <h4>${escapeHtml(teacher.name)}</h4>
 
-                <p><strong>Email:</strong> ${teacher.email}</p>
+                <p><strong>Email:</strong> ${escapeHtml(teacher.email)}</p>
 
                 <div class="teacher-buttons">
 
@@ -377,6 +387,39 @@ background:#dc3545 !important;
 }
 
 
+    async function reviewTeacher(id, action) {
+      const token = localStorage.getItem("token");
+
+      try {
+        const response = await fetch(`${backendURL}/api/auth/${action}/${id}`, {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+        const data = await response.json();
+
+        alert(data.success ? `✅ ${data.message}` : `❌ ${data.message}`);
+      } catch (err) {
+        alert("❌ Could not reach the server. Please try again.");
+        return;
+      }
+
+      loadPendingTeachers();
+    }
+
+    function approveTeacher(id) {
+      reviewTeacher(id, "approve");
+    }
+
+    function rejectTeacher(id) {
+      if (confirm("Reject this teacher's request?")) {
+        reviewTeacher(id, "reject");
+      }
+    }
+
+    const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // Same limit as the server
+
     // Submit handler for image upload
     document.getElementById("uploadForm").addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -385,28 +428,51 @@ background:#dc3545 !important;
         alert('⚠️ You must be logged in to upload images!');
         return;
       }
-      const formData = new FormData();
-      const files = document.getElementById("images").files;
+      const files = Array.from(document.getElementById("images").files);
+      const button = this.querySelector("button[type='submit']");
+      const failed = [];
+
+      button.disabled = true;
+
+      // The server accepts one photo per request, so send them one at a time
       for (let i = 0; i < files.length; i++) {
-        formData.append("image", files[i]);
-      }
-      try {
-        const response = await fetch(`${backendURL}/api/images/upload`, {
-          method: "POST",
-          headers: {
-            'Authorization': `Bearer ${token}`
-          },
-          body: formData,
-        });
-        if (response.ok) {
-          alert("✅ Photos uploaded successfully!");
-          document.getElementById("uploadForm").reset();
-        } else {
-          alert("❌ Upload failed.");
+        const file = files[i];
+        button.textContent = `Uploading ${i + 1} of ${files.length}...`;
+
+        if (file.size > MAX_IMAGE_BYTES) {
+          failed.push(`${file.name}: larger than 5 MB`);
+          continue;
         }
-      } catch (error) {
-        alert("❌ Something went wrong.");
-        console.error(error);
+
+        const formData = new FormData();
+        formData.append("image", file);
+
+        try {
+          const response = await fetch(`${backendURL}/api/images/upload`, {
+            method: "POST",
+            headers: {
+              'Authorization': `Bearer ${token}`
+            },
+            body: formData,
+          });
+          if (!response.ok) {
+            const data = await response.json().catch(() => ({}));
+            failed.push(`${file.name}: ${data.message || "upload failed"}`);
+          }
+        } catch (error) {
+          failed.push(`${file.name}: could not reach the server`);
+          console.error(error);
+        }
+      }
+
+      button.disabled = false;
+      button.textContent = "Upload Photos";
+      this.reset();
+
+      if (failed.length === 0) {
+        alert("✅ Photos uploaded successfully!");
+      } else {
+        alert(`${files.length - failed.length} of ${files.length} photos uploaded.\n\n❌ Not uploaded:\n${failed.join("\n")}`);
       }
     });
 
