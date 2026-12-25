@@ -9,7 +9,7 @@ export default function Timetable() {
   return (
     <>
       <PageHead title="Class timetables" intro="Select your class to view or download the timetable." tone="leaf" />
-      <FilePicker items={TIMETABLES} folder="timetables" noun="timetable" />
+      <FilePicker items={TIMETABLES} type="timetable" />
     </>
   );
 }

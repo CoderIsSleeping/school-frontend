@@ -2,8 +2,8 @@
 .field { display: grid; gap: 0.3rem; }
 .field label { font-weight: 650; }
 .field small { color: #4a4f86; font-size: 1rem; }
-.field :is(input, textarea) { width: 100%; padding: 0.7rem 0.85rem 0.55rem; border: 2px solid #8c93bd; border-radius: 0.3rem; background: #fff; }
-.field :is(input, textarea):focus { border-color: var(--wall); outline: 2px solid var(--wall); outline-offset: 0; }
+.field :is(input, textarea, select) { width: 100%; padding: 0.7rem 0.85rem 0.55rem; border: 2px solid #8c93bd; border-radius: 0.3rem; background: #fff; }
+.field :is(input, textarea, select):focus { border-color: var(--wall); outline: 2px solid var(--wall); outline-offset: 0; }
 .field textarea { resize: vertical; }
 .staff form { display: grid; gap: 1.1rem; }
 .form-error { color: #b3211a; font-weight: 600; }
@@ -43,3 +43,4 @@
 .confirm::backdrop { background: rgb(15 17 74 / 0.6); }
 .confirm h2 { font-size: 1.8rem; margin-bottom: 0.7rem; }
 .confirm .button-row { margin-top: 1.4rem; justify-content: end; }
+.staff-note { max-width: 44rem; margin-bottom: 1.5rem; }

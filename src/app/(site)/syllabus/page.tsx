@@ -9,7 +9,7 @@ export default function Syllabus() {
   return (
     <>
       <PageHead title="Syllabus" intro="Select your class to view or download the syllabus." tone="red" />
-      <FilePicker items={SYLLABUS} folder="syllabus" noun="syllabus" />
+      <FilePicker items={SYLLABUS} type="syllabus" />
     </>
   );
 }

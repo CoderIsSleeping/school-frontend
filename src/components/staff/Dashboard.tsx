@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { api, errorText, type User } from "@/lib/api";
+import { api, errorText, pdfProblem, type User } from "@/lib/api";
 import { LoadProblem } from "../LoadState";
 import { ConfirmButton } from "./ConfirmButton";
 import { StaffPage } from "./StaffPage";
@@ -22,6 +22,9 @@ export function Dashboard() {
               </Link>
               <Link className="button" href="/galleryAdmin">
                 Manage all photos
+              </Link>
+              <Link className="button" href="/documentAdmin">
+                Syllabus and timetables
               </Link>
             </nav>
           )}
@@ -104,6 +107,7 @@ function UploadPhotos() {
 
 function PostNotice() {
   const [busy, setBusy] = useState(false);
+  const [hasPdf, setHasPdf] = useState(false);
   const [done, setDone] = useState("");
   const [error, setError] = useState("");
 
@@ -111,16 +115,17 @@ function PostNotice() {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    setBusy(true);
+    const pdf = data.get("pdf") as File;
+    const problem = pdf.size > 0 ? pdfProblem(pdf) : null;
     setDone("");
-    setError("");
+    setError(problem ?? "");
+    if (problem) return;
+    if (!pdf.size) data.delete("pdf");
+    setBusy(true);
     try {
-      await api("/notices/create", {
-        method: "POST",
-        auth: true,
-        json: { heading: data.get("heading"), details: data.get("details") },
-      });
+      await api("/notices/create", { method: "POST", auth: true, form: data });
       form.reset();
+      setHasPdf(false);
       setDone("Notice posted.");
     } catch (err) {
       setError(errorText(err));
@@ -133,12 +138,24 @@ function PostNotice() {
       <h2>Post a notice</h2>
       <form onSubmit={post}>
         <div className="field">
+          <label htmlFor="category">Type</label>
+          <select id="category" name="category">
+            <option value="general">General notice</option>
+            <option value="examination">Examination</option>
+          </select>
+        </div>
+        <div className="field">
           <label htmlFor="heading">Title</label>
           <input id="heading" name="heading" maxLength={200} required />
         </div>
         <div className="field">
-          <label htmlFor="details">Message</label>
-          <textarea id="details" name="details" rows={5} maxLength={5000} required />
+          <label htmlFor="details">Message{hasPdf && " (optional)"}</label>
+          <textarea id="details" name="details" rows={5} maxLength={5000} required={!hasPdf} />
+        </div>
+        <div className="field">
+          <label htmlFor="pdf">PDF (optional)</label>
+          <input id="pdf" name="pdf" type="file" accept="application/pdf" onChange={(e) => setHasPdf(!!e.target.files?.length)} />
+          <small>Such as a signed exam schedule. Any number of pages, up to 10 MB</small>
         </div>
         <button className="button solid" disabled={busy}>
           {busy ? "Posting…" : "Post notice"}

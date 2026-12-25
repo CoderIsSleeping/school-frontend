@@ -27,13 +27,23 @@ function List() {
           <li key={n._id}>
             <div>
               <h2>{n.heading}</h2>
-              <p>{n.details}</p>
-              <time dateTime={n.createdAt}>{formatDate(n.createdAt)}</time>
+              {n.details && <p>{n.details}</p>}
+              {n.attachment && (
+                <p>
+                  <a href={n.attachment.url} target="_blank" rel="noreferrer">
+                    {n.attachment.name}
+                  </a>
+                </p>
+              )}
+              <time dateTime={n.createdAt}>
+                {n.category === "examination" && "Examination notice, "}
+                {formatDate(n.createdAt)}
+              </time>
             </div>
             <ConfirmButton
               label="Delete"
               question="Delete this notice?"
-              detail={`“${n.heading}” will be removed from the website for good.`}
+              detail={`“${n.heading}” ${n.attachment ? "and its PDF " : ""}will be removed from the website for good.`}
               busy={busy === n._id}
               onConfirm={() => remove(n._id)}
             />

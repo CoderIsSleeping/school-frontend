@@ -5,6 +5,7 @@ import { useState } from "react";
 import { formatDate, type NoticesResponse } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { LoadProblem, Waiting } from "./LoadState";
+import { PdfLinks } from "./PdfLinks";
 
 const LATEST = "/notices/all?page=1&limit=3";
 
@@ -41,9 +42,30 @@ export function LatestNotices() {
 }
 
 export function AllNotices() {
+  const [exams, setExams] = useState(false);
+  const show = (value: boolean) => (
+    <button type="button" className="button" aria-pressed={exams === value} onClick={() => setExams(value)}>
+      {value ? "Examinations" : "All notices"}
+    </button>
+  );
+  return (
+    <>
+      <div className="button-row notice-filter" role="group" aria-label="Show">
+        {show(false)}
+        {show(true)}
+      </div>
+      <NoticePages key={String(exams)} exams={exams} />
+    </>
+  );
+}
+
+function NoticePages({ exams }: { exams: boolean }) {
   const [page, setPage] = useState(1);
-  const { data, error, slow, reload } = useApi<NoticesResponse>(`/notices/all?page=${page}&limit=20`);
+  const { data, error, slow, reload } = useApi<NoticesResponse>(
+    `/notices/all?page=${page}&limit=20${exams ? "&category=examination" : ""}`,
+  );
   if (!data) return error ? <LoadProblem text={error} onRetry={reload} /> : <Waiting slow={slow} what="notices" />;
+  if (exams && !data.notices.length) return <p className="quiet">No examination notices at the moment.</p>;
   return (
     <>
       <NoticeList data={data} />
@@ -58,9 +80,15 @@ function NoticeList({ data }: { data: NoticesResponse }) {
     <ul className="notice-list">
       {data.notices.map((n) => (
         <li key={n._id}>
-          <time dateTime={n.createdAt}>{formatDate(n.createdAt)}</time>
-          <h3>{n.heading}</h3>
-          <p>{n.details}</p>
+          <div className="notice-meta">
+            <time dateTime={n.createdAt}>{formatDate(n.createdAt)}</time>
+            {n.category === "examination" && <span className="notice-kind">Examination</span>}
+          </div>
+          <div className="notice-body">
+            <h3>{n.heading}</h3>
+            {n.details && <p>{n.details}</p>}
+            {n.attachment && <PdfLinks url={n.attachment.url} what="PDF" />}
+          </div>
         </li>
       ))}
     </ul>

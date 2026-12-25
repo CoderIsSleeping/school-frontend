@@ -1,10 +1,20 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 export type Pagination = { page: number; limit: number; total: number; pages: number };
-export type Notice = { _id: string; heading: string; details: string; createdAt: string };
+export type PdfFile = { url: string; name: string };
+export type Notice = {
+  _id: string;
+  heading: string;
+  details: string;
+  category?: "general" | "examination"; // missing on notices from before categories existed
+  attachment?: PdfFile;
+  createdAt: string;
+};
+export type ClassDocument = { _id: string; type: "syllabus" | "timetable"; className: string; file: PdfFile; updatedAt: string };
 export type GalleryImage = { _id: string; cloudinaryUrl: string; createdAt: string };
 export type User = { _id: string; name?: string; email?: string; username: string; role: "admin" | "teacher" };
 export type NoticesResponse = { notices: Notice[]; pagination: Pagination };
+export type DocumentsResponse = { documents: ClassDocument[] };
 export type ImagesResponse = { images: GalleryImage[]; pagination: Pagination };
 
 /** status 0 means the server could not be reached at all. */
@@ -48,6 +58,16 @@ export const errorText = (e: unknown) => (e instanceof Error ? e.message : "Some
 /** Ask Cloudinary for a small modern-format copy instead of the full upload. */
 export const sizedImage = (url: string, width: number) =>
   url.replace("/image/upload/", `/image/upload/f_auto,q_auto,c_limit,w_${width}/`);
+
+/** Ask Cloudinary to send the file as a download. Files on our own site are left alone. */
+export const downloadUrl = (url: string) => url.replace("/raw/upload/", "/raw/upload/fl_attachment/");
+
+/** Why a chosen file can't be uploaded, or null if it can. The limit matches the server's. */
+export function pdfProblem(file: File) {
+  if (file.type !== "application/pdf") return "Choose a PDF file.";
+  if (file.size > 10 * 1024 * 1024) return "That PDF is larger than 10 MB. Scan it at a lower quality and try again.";
+  return null;
+}
 
 export const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });

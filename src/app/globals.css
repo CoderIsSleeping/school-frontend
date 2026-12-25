@@ -27,7 +27,7 @@ body {
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 [hidden] { display: none !important; }
-button, input, textarea { font: inherit; color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-underline-offset: 0.2em; }
 ul { list-style: none; padding: 0; }

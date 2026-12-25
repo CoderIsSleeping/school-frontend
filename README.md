@@ -11,7 +11,7 @@ build command `npm run build` and output folder `out`.
 
 - Backend address: `.env.development` and `.env.production`
 - School details, menu, messages, facilities, timetable and syllabus lists: `src/lib/site.ts`
-- New timetable PDF: add it to `public/timetables/`, then set its `file` in `src/lib/site.ts`
+- Syllabus and timetable PDFs: upload them from the admin dashboard, under Syllabus and timetables. The files in `public/timetables/` are only used until one is uploaded
 - New syllabus PDF: add it to `public/syllabus/`, then set its `file` in `src/lib/site.ts`
 
 The backend only answers sites listed in its `CORS_ORIGIN` setting, so add the site's address there.
