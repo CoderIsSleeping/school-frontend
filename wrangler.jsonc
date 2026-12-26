@@ -1,0 +1,9 @@
+{
+  // Cloudflare: publish the static site that "npm run build" writes to out/.
+  "name": "school-frontend",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
