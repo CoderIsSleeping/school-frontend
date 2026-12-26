@@ -5,7 +5,7 @@ export const SCHOOL = {
   phone: "(+91) 8809519660",
   phoneHref: "tel:+918809519660",
   email: "alfabagodar123@gmail.com",
-  website: "www.alittlefloweracdemy.com",
+  website: "www.alittlefloweracademy.in",
   map: "https://maps.app.goo.gl/5jfVwZ2qWWghkch3A",
 };
 
