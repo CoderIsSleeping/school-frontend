@@ -2,21 +2,23 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api, errorText } from "./api";
+import { onNoticesChange } from "./liveNotices";
 
 type State<T> = { data: T | null; error: string | null; loading: boolean; slow: boolean };
 
 /**
  * Loads public data. The last good answer is remembered in the browser and shown
  * straight away, because the free server can take up to a minute to wake up.
+ * With `live`, it loads again whenever a notice is posted or deleted.
  */
-export function useApi<T>(path: string) {
+export function useApi<T>(path: string, live = false) {
   const [state, setState] = useState<State<T>>({ data: null, error: null, loading: true, slow: false });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    let live = true;
+    let mounted = true;
     const key = `cache:${path}`;
-    const update = (next: Partial<State<T>>) => live && setState((s) => ({ ...s, ...next }));
+    const update = (next: Partial<State<T>>) => mounted && setState((s) => ({ ...s, ...next }));
 
     const load = async () => {
       await null; // let the first paint match the prerendered page
@@ -37,13 +39,14 @@ export function useApi<T>(path: string) {
     };
 
     load();
-    const timer = setTimeout(() => live && setState((s) => (s.loading ? { ...s, slow: true } : s)), 4000);
+    const timer = setTimeout(() => mounted && setState((s) => (s.loading ? { ...s, slow: true } : s)), 4000);
     return () => {
-      live = false;
+      mounted = false;
       clearTimeout(timer);
     };
   }, [path, attempt]);
 
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
+  useEffect(() => (live ? onNoticesChange(reload) : undefined), [live, reload]);
   return { ...state, reload };
 }

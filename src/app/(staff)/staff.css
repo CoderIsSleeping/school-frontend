@@ -30,6 +30,10 @@
 .staff-card { background: #fff; padding: 1.6rem; }
 .staff-card.wide { grid-column: 1 / -1; }
 .staff-card h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+.staff-card > h3 { margin: 2rem 0 0.75rem; }
+.staff-card .notice-list li { grid-template-columns: 1fr; padding: 1rem 0 0.9rem; }
+.staff-card .notice-list h3 { font-size: 1.3rem; }
+.staff-card .notice-meta { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .rows > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
 .rows > li > div:first-child { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; }
 .rows :is(h2, h3) { font-size: 1.35rem; margin-bottom: 0.3rem; line-height: 1.15; }

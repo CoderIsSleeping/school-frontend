@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api, errorText, type Pagination } from "@/lib/api";
+import { onNoticesChange } from "@/lib/liveNotices";
 
 /** A page of notices or photos that an admin can delete from. Never cached, so it always shows the real state. */
 export function useManagedList<K extends "notices" | "images", T extends { _id: string }>(kind: K, limit: number) {
@@ -25,6 +26,8 @@ export function useManagedList<K extends "notices" | "images", T extends { _id: 
     const start = async () => load();
     start();
   }, [load]);
+
+  useEffect(() => (kind === "notices" ? onNoticesChange(load) : undefined), [kind, load]);
 
   const remove = async (id: string) => {
     setBusy(id);

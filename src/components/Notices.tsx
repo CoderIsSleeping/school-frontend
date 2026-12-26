@@ -10,7 +10,7 @@ import { PdfLinks } from "./PdfLinks";
 const LATEST = "/notices/all?page=1&limit=3";
 
 export function NoticeTicker() {
-  const { data, error } = useApi<NoticesResponse>(LATEST);
+  const { data, error } = useApi<NoticesResponse>(LATEST, true);
   const headings = data?.notices.map((n) => n.heading) ?? [];
 
   if (!headings.length) {
@@ -36,7 +36,7 @@ export function NoticeTicker() {
 }
 
 export function LatestNotices() {
-  const { data, error, slow, reload } = useApi<NoticesResponse>(LATEST);
+  const { data, error, slow, reload } = useApi<NoticesResponse>(LATEST, true);
   if (!data) return error ? <LoadProblem text={error} onRetry={reload} /> : <Waiting slow={slow} what="notices" />;
   return <NoticeList data={data} />;
 }
@@ -63,6 +63,7 @@ function NoticePages({ exams }: { exams: boolean }) {
   const [page, setPage] = useState(1);
   const { data, error, slow, reload } = useApi<NoticesResponse>(
     `/notices/all?page=${page}&limit=20${exams ? "&category=examination" : ""}`,
+    true,
   );
   if (!data) return error ? <LoadProblem text={error} onRetry={reload} /> : <Waiting slow={slow} what="notices" />;
   if (exams && !data.notices.length) return <p className="quiet">No examination notices at the moment.</p>;

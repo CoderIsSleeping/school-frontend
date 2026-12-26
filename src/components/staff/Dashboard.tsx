@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api, errorText, pdfProblem, type User } from "@/lib/api";
+import { noticesChanged } from "@/lib/liveNotices";
 import { LoadProblem } from "../LoadState";
+import { LatestNotices } from "../Notices";
 import { ConfirmButton } from "./ConfirmButton";
 import { StaffPage } from "./StaffPage";
 
@@ -126,7 +128,8 @@ function PostNotice() {
       await api("/notices/create", { method: "POST", auth: true, form: data });
       form.reset();
       setHasPdf(false);
-      setDone("Notice posted.");
+      setDone("Notice posted. It is on the website now.");
+      noticesChanged();
     } catch (err) {
       setError(errorText(err));
     }
@@ -167,6 +170,8 @@ function PostNotice() {
       <p className="form-error" role="alert">
         {error}
       </p>
+      <h3>Latest on the website</h3>
+      <LatestNotices />
     </section>
   );
 }
