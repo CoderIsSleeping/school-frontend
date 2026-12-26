@@ -123,13 +123,14 @@
 .house-archimedes { --house: var(--red); --line: #fff; }
 .house-aryabhat { --house: var(--leaf); --line: #fff; }
 .house-ramanujan { --house: var(--sun); --line: var(--ink); }
-.home-houses { padding: clamp(4rem, 9vw, 8rem) var(--gutter); }
+.home-houses { padding: clamp(4rem, 9vw, 8rem) var(--gutter); container-type: inline-size; }
 .houses { display: flex; height: clamp(26rem, 42vw, 34rem); }
 .house { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--house); color: var(--line); padding: 1.5rem; transition: flex-grow 0.7s var(--swing-ease); }
 .house[data-draw="true"] { flex-grow: 3.6; }
 .house h3 button { background: none; border: 0; padding: 0; text-align: left; font-weight: 750; font-size: clamp(1.6rem, 2.6vw, 2.6rem); font-stretch: 78%; line-height: 1; color: inherit; }
 .house h3 button::after { content: ""; position: absolute; inset: 0; }
-.house .house-figure { position: absolute; left: 1.5rem; bottom: 1.5rem; width: min(18rem, 24vw); }
+/* The open panel is about 54.5cqw - 3.5rem wide. The text column, side padding and a gap take 20rem of it. */
+.house .house-figure { position: absolute; left: 1.5rem; bottom: 1.5rem; width: min(18rem, 54.5cqw - 23.5rem); }
 .house-text { position: absolute; right: 1.5rem; bottom: 1.3rem; width: 15rem; opacity: 0; transition: opacity 0.2s; }
 .house[data-draw="true"] .house-text { opacity: 1; transition: opacity 0.4s 0.45s; }
 /* This emblem's lettering runs to the edge of the file, so give it a margin. */
@@ -145,16 +146,17 @@
 .house-figure circle { fill: var(--line); stroke: none; scale: 0; transform-box: fill-box; transform-origin: center; }
 [data-draw="true"] .house-figure path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 1.3s ease-in-out calc(0.25s + var(--n) * 0.22s), opacity 0.01s calc(0.25s + var(--n) * 0.22s); }
 [data-draw="true"] .house-figure circle { scale: 1; transition: scale 0.35s var(--swing-ease) calc(0.25s + var(--n) * 0.035s); }
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .houses { flex-direction: column; height: auto; }
   .house { flex: none; height: 4.6rem; transition: height 0.6s var(--swing-ease); }
-  .house[data-draw="true"] { height: 29rem; }
-  .house .house-figure { width: 12.5rem; bottom: auto; top: 4.4rem; left: 1.6rem; }
+  .house[data-draw="true"] { height: 31rem; }
+  .house .house-figure { width: min(12.5rem, 52vw); bottom: auto; top: 5rem; left: 1.6rem; }
   .house:not([data-draw="true"]) .house-figure { visibility: hidden; }
   .house .house-logo, .house[data-draw="true"].house-archimedes .house-logo { top: 0.6rem; bottom: auto; right: 1rem; width: auto; max-width: none; height: 3.4rem; border-radius: 0 0.8rem 0 0.8rem; }
   .house[data-draw="true"] .house-logo { top: 0.6rem; bottom: auto; right: 1rem; width: auto; height: 4rem; }
   .house-text { left: 1.5rem; right: 1.5rem; width: auto; }
 }
+@media (min-width: 600px) and (max-width: 1100px) { .house[data-draw="true"] { height: 24.5rem; } }
 
 /* Messages */
 .messages { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 2rem); padding: 0 var(--gutter); align-items: start; }
